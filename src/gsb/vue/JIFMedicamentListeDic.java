@@ -57,7 +57,6 @@ public class JIFMedicamentListeDic extends JInternalFrame implements ActionListe
 			}
 		String[] columnNames = {"Code", "Nom","Famille"};
 		table = new JTable(data, columnNames);
-		table.getSelectionModel().addListSelectionListener(table);
 		
 		scrollPane = new JScrollPane(table);
 		scrollPane.setPreferredSize(new Dimension(400, 200));
@@ -71,6 +70,12 @@ public class JIFMedicamentListeDic extends JInternalFrame implements ActionListe
 		pSaisie.add(JTcodeMedicament);
 		pSaisie.add(JBafficherFiche);
 		p.add(pSaisie);
+		
+		table.getSelectionModel().addListSelectionListener(e -> {
+		    if (!e.getValueIsAdjusting() && table.getSelectedRow() >= 0) {
+		        JTcodeMedicament.setText(table.getValueAt(table.getSelectedRow(), 0).toString());
+		    }
+		});
 		
 		// mise en forme de la fenetre
 		Container contentPane = getContentPane();
@@ -88,10 +93,6 @@ public class JIFMedicamentListeDic extends JInternalFrame implements ActionListe
    	   			Medicament unMedicament = diccoMedicament.get(JTcodeMedicament.getText().toUpperCase());
    	   			fenetreContainer.ouvrirFenetre(new JIFMedicamentFiche(unMedicament));
    			}
-   		}
-   		if(source == table){
-   			JTcodeMedicament.setText((String)table.getValueAt(table.getSelectedRow(), table.getSelectedColumn()));
-   			
    		}
 	}
 	

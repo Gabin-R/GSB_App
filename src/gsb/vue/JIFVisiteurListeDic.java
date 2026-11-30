@@ -70,7 +70,6 @@ public class JIFVisiteurListeDic extends JInternalFrame implements ActionListene
 			}
 		String[] columnNames = {"Matricule", "Nom","Prenom"};
 		table = new JTable(data, columnNames);
-		table.getSelectionModel().addListSelectionListener(table);
 		
 		scrollPane = new JScrollPane(table);
 		scrollPane.setPreferredSize(new Dimension(400, 200));
@@ -84,6 +83,12 @@ public class JIFVisiteurListeDic extends JInternalFrame implements ActionListene
 		pSaisie.add(JTcodeVisiteur);
 		pSaisie.add(JBafficherFiche);
 		p.add(pSaisie);
+		
+		table.getSelectionModel().addListSelectionListener(e -> {
+		    if (!e.getValueIsAdjusting() && table.getSelectedRow() >= 0) {
+		        JTcodeVisiteur.setText(table.getValueAt(table.getSelectedRow(), 0).toString());
+		    }
+		});
 		
 		// mise en forme de la fenetre
 		Container contentPane = getContentPane();
@@ -101,10 +106,6 @@ public class JIFVisiteurListeDic extends JInternalFrame implements ActionListene
    	   			Visiteur unVisiteur = diccoVisiteur.get(JTcodeVisiteur.getText().toLowerCase());
    	   			fenetreContainer.ouvrirFenetre(new JIFVisiteurFiche(unVisiteur));
    			}
-   		}
-   		if(source == table){
-   			JTcodeVisiteur.setText((String)table.getValueAt(table.getSelectedRow(), table.getSelectedColumn()));
-   			
    		}
 	}
 }
